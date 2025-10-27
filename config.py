@@ -1,0 +1,45 @@
+"""
+Configurações do Mouse Hands
+"""
+
+# Configurações da câmera
+CAMERA_WIDTH = 480
+CAMERA_HEIGHT = 360
+CAMERA_INDEX = 0
+CAMERA_FPS = 30
+
+# Configurações do MediaPipe
+MIN_DETECTION_CONFIDENCE = 0.5
+MIN_TRACKING_CONFIDENCE = 0.5
+MAX_NUM_HANDS = 1
+
+# Configurações do mouse
+SMOOTHING = 10
+SCREEN_WIDTH = 1920
+SCREEN_HEIGHT = 1080
+
+# Configurações de gestos
+PINCH_THRESHOLD = 35
+CLICK_COOLDOWN = 0.2
+SCROLL_SENSITIVITY = 20
+
+# Landmarks dos dedos (MediaPipe)
+THUMB_TIP = 4
+INDEX_TIP = 8
+MIDDLE_TIP = 12
+RING_TIP = 16
+PINKY_TIP = 20
+
+# Cores para visualização (BGR)
+COLOR_GREEN = (0, 255, 0)
+COLOR_RED = (0, 0, 255)
+COLOR_BLUE = (255, 0, 0)
+COLOR_YELLOW = (0, 255, 255)
+
+# OTIMIZAÇÕES DE PERFORMANCE
+SKIP_FRAMES = 1
+PROCESS_EVERY_N_FRAMES = 1
+USE_THREADING = True
+ENABLE_CALIBRATION = True
+USE_CALIBRATION = True
+

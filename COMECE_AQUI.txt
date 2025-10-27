@@ -1,0 +1,92 @@
+================================================================================
+                    MOUSE HANDS - COMECE AQUI
+================================================================================
+
+Bem-vindo ao Mouse Hands! Um sistema para controlar o mouse com suas mãos.
+
+================================================================================
+INSTALAÇÃO RÁPIDA (MAC)
+================================================================================
+
+1. Abra o Terminal
+
+2. Navegue até a pasta:
+   cd /Users/ica/Desktop/henrique/mouseHands
+
+3. Instale as dependências:
+   pip3 install -r requirements.txt
+
+4. Execute o programa:
+   python3 main.py
+
+================================================================================
+INSTALAÇÃO RÁPIDA (WINDOWS)
+================================================================================
+
+1. Clique duas vezes em: install.bat
+
+2. Clique duas vezes em: run.bat
+
+================================================================================
+CONTROLES
+================================================================================
+
+Mover Mouse:     Aponte com o dedo indicador
+Click:           Aproxime polegar e indicador (gesto de pinça)
+Sair:            Pressione 'q'
+
+================================================================================
+DOCUMENTAÇÃO
+================================================================================
+
+Comece com:
+  - QUICK_START.md       (5 minutos)
+  - COMO_USAR.md         (Instruções completas)
+  - INDICE.md            (Índice de documentação)
+
+Instalação:
+  - SETUP_MAC.md         (Guia para Mac)
+  - SETUP_WINDOWS.md     (Guia para Windows)
+
+Referência:
+  - README.md            (Documentação técnica)
+  - ARQUITETURA.md       (Arquitetura do projeto)
+  - ARQUIVOS.md          (Descrição de arquivos)
+
+Testes:
+  - TESTE.md             (Guia de testes)
+  - diagnose.py          (Script de diagnóstico)
+
+================================================================================
+SE NÃO FUNCIONAR
+================================================================================
+
+1. Execute o diagnóstico:
+   python3 diagnose.py
+
+2. Consulte a documentação apropriada
+
+3. Verifique as permissões de câmera no Mac:
+   Sistema > Segurança e Privacidade > Câmera
+
+================================================================================
+PRÓXIMOS PASSOS
+================================================================================
+
+1. Leia QUICK_START.md
+2. Instale as dependências
+3. Execute o programa
+4. Customize config.py
+5. Explore o código
+
+================================================================================
+SUPORTE
+================================================================================
+
+Documentação: Leia INDICE.md
+Diagnóstico:  Execute python3 diagnose.py
+Problemas:    Consulte SETUP_MAC.md ou SETUP_WINDOWS.md
+
+================================================================================
+Versão: 1.0 | Status: Completo e funcional | Data: Outubro 2025
+================================================================================
