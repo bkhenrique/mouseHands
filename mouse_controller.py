@@ -58,15 +58,25 @@ class MouseController:
     def move_mouse(self, x, y, frame_width, frame_height):
         """
         Move o mouse para a posição especificada
-        
+
         Args:
             x, y: Coordenadas na imagem da câmera
             frame_width, frame_height: Dimensões do frame
         """
         screen_x, screen_y = self.map_coordinates(x, y, frame_width, frame_height)
-        
+
         smooth_x, smooth_y = self.smooth_movement(screen_x, screen_y)
-        
+
+        pyautogui.moveTo(smooth_x, smooth_y, duration=0)
+
+    def move_mouse_direct(self, screen_x, screen_y):
+        """
+        Move o mouse diretamente para coordenadas da tela (já mapeadas)
+
+        Args:
+            screen_x, screen_y: Coordenadas já mapeadas para a tela
+        """
+        smooth_x, smooth_y = self.smooth_movement(screen_x, screen_y)
         pyautogui.moveTo(smooth_x, smooth_y, duration=0)
     
     def click(self):

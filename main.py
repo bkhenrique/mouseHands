@@ -81,6 +81,11 @@ def main():
                 print("Erro ao capturar frame da câmera")
                 break
 
+            frame_count += 1
+
+            if frame_count % config.SKIP_FRAMES != 0:
+                continue
+
             frame = cv2.flip(frame, 1)
 
             frame = tracker.find_hands(frame, draw=True)
@@ -97,14 +102,20 @@ def main():
                     cv2.circle(frame, (x, y), 15, config.COLOR_GREEN, cv2.FILLED)
 
                     height, width, _ = frame.shape
-                    mouse.move_mouse(x, y, width, height)
+
+                    if config.USE_CALIBRATION and calibration.calibration_data:
+                        screen_x, screen_y = calibration.get_calibrated_position(x, y)
+                    else:
+                        screen_x, screen_y = mouse.map_coordinates(x, y, width, height)
+
+                    mouse.move_mouse_direct(screen_x, screen_y)
 
                 if gesture.detect_click(thumb_pos, index_pos):
-                    frame_count += 1
                     if frame_count % 30 == 0:
                         print("Click detectado")
                     mouse.click()
-                    cv2.circle(frame, index_pos, 25, config.COLOR_RED, 3)
+                    if index_pos:
+                        cv2.circle(frame, index_pos, 25, config.COLOR_RED, 3)
 
                 gesture_state = gesture.get_gesture_state(thumb_pos, index_pos)
                 cv2.putText(
@@ -118,9 +129,10 @@ def main():
                 )
 
             hand_count = tracker.get_hand_count()
+            status = "Calibrado" if calibration.calibration_data else "Nao calibrado"
             cv2.putText(
                 frame,
-                f"Maos detectadas: {hand_count}",
+                f"Maos: {hand_count} | Status: {status}",
                 (10, 70),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.7,
@@ -128,12 +140,33 @@ def main():
                 2
             )
 
-            cv2.imshow("Mouse Hands - Pressione 'q' para sair", frame)
+            cv2.putText(
+                frame,
+                "Pressione 'c' para calibrar | 'q' para sair",
+                (10, 110),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                config.COLOR_BLUE,
+                1
+            )
 
-            if cv2.waitKey(1) & 0xFF == ord('q'):
+            cv2.imshow("Mouse Hands", frame)
+
+            key = cv2.waitKey(1) & 0xFF
+            if key == ord('q'):
                 print()
                 print("Encerrando...")
                 break
+            elif key == ord('c'):
+                print()
+                print("Iniciando calibração...")
+                cv2.destroyAllWindows()
+                if calibration.run_calibration():
+                    print("Calibração concluída!")
+                else:
+                    print("Calibração cancelada")
+                cv2.namedWindow("Mouse Hands")
+                print("Voltando ao modo normal...")
 
     except KeyboardInterrupt:
         print()
